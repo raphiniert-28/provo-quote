@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D-Druck Preisrechner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Three.js per CDN. Für mehr Unabhängigkeit später nach vendor/ kopieren. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="rechner">
+    <header>
+      <h1 id="titel">Preisrechner</h1>
+      <p id="beschreibung"></p>
+    </header>
+
+    <section class="spalten">
+      <div class="links">
+        <label class="upload">
+          <input type="file" id="datei" accept=".stl">
+          <span>STL-Datei wählen</span>
+        </label>
+        <div id="vorschau" class="vorschau"></div>
+        <div id="modell-info" class="modell-info"></div>
+      </div>
+
+      <div class="rechts">
+        <div id="optionen" class="optionen"></div>
+        <div id="preis" class="preis">Laden Sie ein Modell hoch, um den Preis zu sehen.</div>
+        <p id="status" class="status"></p>
+        <p id="fehler" class="fehler"></p>
+
+        <form id="anfrage" class="anfrage">
+          <label class="feld"><span>Name</span><input name="name" required></label>
+          <label class="feld"><span>E-Mail</span><input name="email" type="email" required></label>
+          <label class="feld"><span>Nachricht</span><textarea name="nachricht" rows="3"></textarea></label>
+          <button type="submit">Anfrage senden</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

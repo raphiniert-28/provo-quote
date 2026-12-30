@@ -1,0 +1,202 @@
+{
+  "_hinweis": "Alle Preise in EUR. Jedes Formular wird über ?form=<schluessel> aufgerufen. Kiri-Einstellungsnamen siehe grid-apps/src/kiri/app/conf/defaults.js (Abschnitt fdm).",
+  "standardFormular": "fdm",
+  "formulare": {
+    "fdm": {
+      "titel": "FDM-Druck anfragen",
+      "beschreibung": "Laden Sie Ihre STL-Datei hoch und erhalten Sie sofort einen Richtpreis.",
+      "slicer": "kiri",
+      "kiri": {
+        "mode": "FDM",
+        "device": {
+          "bedWidth": 220,
+          "bedDepth": 220,
+          "maxHeight": 250,
+          "gcodePre": [
+            "M82",
+            "M104 S210"
+          ],
+          "gcodePost": [
+            "M107"
+          ]
+        },
+        "process": {
+          "sliceShells": 2,
+          "sliceTopLayers": 4,
+          "sliceBottomLayers": 4,
+          "sliceSupportType": "disabled"
+        }
+      },
+      "felder": [
+        {
+          "id": "material",
+          "label": "Material",
+          "typ": "auswahl",
+          "optionen": [
+            {
+              "wert": "PLA",
+              "label": "PLA"
+            },
+            {
+              "wert": "PETG",
+              "label": "PETG"
+            },
+            {
+              "wert": "TPU",
+              "label": "TPU (flexibel)"
+            }
+          ],
+          "standard": "PLA"
+        },
+        {
+          "id": "schichthoehe",
+          "label": "Genauigkeit",
+          "typ": "auswahl",
+          "kiri": "sliceHeight",
+          "optionen": [
+            {
+              "wert": 0.28,
+              "label": "Grob (0,28 mm)"
+            },
+            {
+              "wert": 0.2,
+              "label": "Standard (0,20 mm)"
+            },
+            {
+              "wert": 0.12,
+              "label": "Fein (0,12 mm)"
+            }
+          ],
+          "standard": 0.2
+        },
+        {
+          "id": "infill",
+          "label": "Füllgrad",
+          "typ": "auswahl",
+          "kiri": "sliceFillSparse",
+          "optionen": [
+            {
+              "wert": 0.15,
+              "label": "15 % (leicht)"
+            },
+            {
+              "wert": 0.3,
+              "label": "30 % (stabil)"
+            },
+            {
+              "wert": 0.6,
+              "label": "60 % (sehr stabil)"
+            },
+            {
+              "wert": 1.0,
+              "label": "100 % (massiv)"
+            }
+          ],
+          "standard": 0.15
+        },
+        {
+          "id": "stuetzen",
+          "label": "Stützstrukturen",
+          "typ": "auswahl",
+          "kiri": "sliceSupportType",
+          "optionen": [
+            {
+              "wert": "disabled",
+              "label": "Keine"
+            },
+            {
+              "wert": "automatic",
+              "label": "Automatisch"
+            }
+          ],
+          "standard": "disabled"
+        },
+        {
+          "id": "farbe",
+          "label": "Farbe",
+          "typ": "text",
+          "platzhalter": "z. B. Schwarz",
+          "preisrelevant": false
+        },
+        {
+          "id": "stueckzahl",
+          "label": "Stückzahl",
+          "typ": "zahl",
+          "min": 1,
+          "max": 500,
+          "standard": 1
+        }
+      ],
+      "materialien": {
+        "PLA": {
+          "dichte": 1.24,
+          "preisProGramm": 0.06
+        },
+        "PETG": {
+          "dichte": 1.27,
+          "preisProGramm": 0.07
+        },
+        "TPU": {
+          "dichte": 1.21,
+          "preisProGramm": 0.1
+        }
+      },
+      "preis": {
+        "filamentDurchmesser": 1.75,
+        "stundensatz": 1.5,
+        "grundgebuehr": 5,
+        "mindestpreis": 10,
+        "aufschlagProzent": 0
+      }
+    },
+    "resin": {
+      "titel": "Resin-Druck anfragen",
+      "beschreibung": "Hochauflösender Druck für feine Details.",
+      "slicer": "volumen",
+      "felder": [
+        {
+          "id": "material",
+          "label": "Harz",
+          "typ": "auswahl",
+          "optionen": [
+            {
+              "wert": "Standard",
+              "label": "Standard-Resin"
+            },
+            {
+              "wert": "Tough",
+              "label": "Tough-Resin"
+            }
+          ],
+          "standard": "Standard"
+        },
+        {
+          "id": "stueckzahl",
+          "label": "Stückzahl",
+          "typ": "zahl",
+          "min": 1,
+          "max": 100,
+          "standard": 1
+        }
+      ],
+      "materialien": {
+        "Standard": {
+          "dichte": 1.1,
+          "preisProGramm": 0.12
+        },
+        "Tough": {
+          "dichte": 1.15,
+          "preisProGramm": 0.18
+        }
+      },
+      "preis": {
+        "fuellfaktor": 1.0,
+        "grammProStunde": 15,
+        "stundensatz": 2.0,
+        "grundgebuehr": 8,
+        "mindestpreis": 15,
+        "aufschlagProzent": 0
+      }
+    }
+  }
+}

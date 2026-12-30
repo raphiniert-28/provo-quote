@@ -1,0 +1,11 @@
+{
+  "name": "preisrechner-3d-druck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "3D-Druck-Preisrechner mit Kiri:Moto-Slicing für Wix",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node test/test.mjs"
+  }
+}

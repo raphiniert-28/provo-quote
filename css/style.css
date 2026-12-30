@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #fff;
+}
+.rechner { max-width: 1000px; margin: 0 auto; padding: 16px; }
+h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header p { margin: 0 0 16px; color: #6b7280; }
+
+.spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 720px) { .spalten { grid-template-columns: 1fr; } }
+
+.upload {
+  display: block; padding: 14px; border: 2px dashed #cbd5e1; border-radius: 8px;
+  text-align: center; cursor: pointer; margin-bottom: 12px;
+}
+.upload input { display: none; }
+.upload:hover { border-color: #3b82f6; }
+
+.vorschau { height: 320px; border-radius: 8px; overflow: hidden; background: #f3f4f6; }
+.modell-info { font-size: .9rem; color: #4b5563; margin-top: 8px; }
+.warnung { color: #b45309; }
+
+.feld { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: .9rem; }
+.feld-checkbox { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; }
+input, select, textarea {
+  font: inherit; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px;
+}
+
+.preis { padding: 16px; background: #eff6ff; border-radius: 8px; margin: 8px 0; transition: opacity .2s; }
+.preis.laedt { opacity: .5; }
+.preis-gesamt { font-size: 1.8rem; font-weight: 700; }
+.preis-detail { font-size: .85rem; color: #4b5563; margin-top: 4px; }
+
+.status { color: #2563eb; min-height: 1.2em; }
+.fehler { color: #dc2626; min-height: 1.2em; }
+
+button {
+  font: inherit; padding: 10px 16px; border: 0; border-radius: 6px;
+  background: #2563eb; color: #fff; cursor: pointer; width: 100%;
+}
+button:hover { background: #1d4ed8; }
